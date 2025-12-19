@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Select</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="select">
+
+<h1>Select Characters</h1>
+
+<form action="/battle" method="post" class="select-box">
+
+<div class="column">
+<h2>Girl</h2>
+<% girls.forEach(g => { %>
+<label class="card">
+  <input type="radio" name="girl" value="<%= g.id %>" required>
+  <img src="<%= g.img %>">
+  <p><%= g.name %></p>
+</label>
+<% }) %>
+</div>
+
+<div class="column">
+<h2>Boy</h2>
+<% boys.forEach(b => { %>
+<label class="card">
+  <input type="radio" name="boy" value="<%= b.id %>" required>
+  <img src="<%= b.img %>">
+  <p><%= b.name %></p>
+</label>
+<% }) %>
+</div>
+
+<button class="btn battle-btn">⚔️ BATTLE</button>
+</form>
+
+</body>
+</html>

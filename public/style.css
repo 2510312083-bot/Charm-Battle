@@ -1,0 +1,139 @@
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+
+/* HOME */
+.home{
+  min-height:100vh;
+  background:linear-gradient(180deg,#ffd6e8,#cfe9ff);
+  overflow:hidden;
+  position:relative;
+}
+
+/* UI */
+.home-ui{
+  text-align:center;
+  padding-top:180px;
+  color:#5a3d5c;
+  position:relative;
+  z-index:5;
+}
+
+/* BUTTON */
+.btn{
+  display:inline-block;
+  margin-top:30px;
+  padding:14px 40px;
+  background:linear-gradient(135deg,#ff7eb3,#7ebcff);
+  color:white;
+  border-radius:30px;
+  text-decoration:none;
+  font-weight:bold;
+  transition:.3s;
+}
+.btn:hover{transform:scale(1.05)}
+
+/* ❤️ HEART BALLOONS */
+.balloons span{
+  position:absolute;
+  bottom:-50px;
+  width:20px;
+  height:20px;
+  background:pink;
+  transform:rotate(45deg);
+  animation:float 12s linear infinite;
+}
+.balloons span:before,
+.balloons span:after{
+  content:'';
+  position:absolute;
+  width:20px;
+  height:20px;
+  background:pink;
+  border-radius:50%;
+}
+.balloons span:before{left:-10px}
+.balloons span:after{top:-10px}
+
+@keyframes float{to{transform:translateY(-120vh) rotate(45deg);opacity:0}}
+
+/* ☁️ CLOUDS */
+.clouds span{
+  position:absolute;
+  top:60px;
+  width:120px;
+  height:60px;
+  background:white;
+  border-radius:50px;
+  opacity:.6;
+  animation:cloud 50s linear infinite;
+}
+@keyframes cloud{from{left:-200px}to{left:110%}}
+
+/* ✨ SPARKLES */
+.sparkles i{
+  position:absolute;
+  width:4px;
+  height:4px;
+  background:white;
+  border-radius:50%;
+  animation:twinkle 3s infinite;
+}
+@keyframes twinkle{50%{opacity:.3}}
+
+/* SELECT */
+.select{
+  min-height:100vh;
+  background:linear-gradient(135deg,#ffb3d9,#b3ddff);
+  text-align:center;
+  padding:30px;
+}
+.select-box{
+  display:flex;
+  justify-content:center;
+  gap:40px;
+  flex-wrap:wrap;
+}
+.card{
+  display:block;
+  padding:10px;
+  border-radius:20px;
+  transition:.3s;
+}
+.card:hover{
+  box-shadow:0 0 25px rgba(255,126,179,.8);
+  transform:translateY(-8px);
+}
+.card img{width:120px;border-radius:20px}
+
+/* 🎯 BATTLE BUTTON */
+.battle-btn{
+  margin-top:40px;
+  animation:pulse 1.5s infinite;
+}
+@keyframes pulse{
+  50%{transform:scale(1.08)}
+}
+
+/* RESULT */
+.result{
+  min-height:100vh;
+  background:radial-gradient(circle,#ffb3d9,#7ebcff);
+  text-align:center;
+  padding:60px;
+  color:white;
+}
+.arena{
+  display:flex;
+  justify-content:center;
+  gap:30px;
+  margin:40px;
+}
+.winner{
+  font-size:42px;
+  text-shadow:0 0 20px gold;
+}
+
+/* 📱 RESPONSIVE */
+@media(max-width:600px){
+  .select-box{flex-direction:column}
+  .home-ui{padding-top:120px}
+}

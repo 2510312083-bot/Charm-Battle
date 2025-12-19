@@ -1,0 +1,28 @@
+<h1>Battle History</h1>
+
+<% if (!histories || histories.length === 0) { %>
+  <p>Belum ada history battle.</p>
+<% } else { %>
+  <table border="1" cellpadding="10">
+    <tr>
+      <th>No</th>
+      <th>Girl</th>
+      <th>Boy</th>
+      <th>Winner</th>
+      <th>Tanggal</th>
+    </tr>
+
+    <% histories.forEach((h, i) => { %>
+      <tr>
+        <td><%= i + 1 %></td>
+        <td><%= h.girlName %></td>
+        <td><%= h.boyName %></td>
+        <td><%= h.winner %></td>
+        <td><%= h.createdAt.toLocaleString() %></td>
+      </tr>
+    <% }) %>
+  </table>
+<% } %>
+
+<br>
+<a href="/select">Kembali</a>
